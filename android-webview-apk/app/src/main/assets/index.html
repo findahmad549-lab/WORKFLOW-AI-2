@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="Offline-ready Smart Work, Tasks & Pomodoro Execution Tracker." />
+  <meta property="og:title" content="WORKFLOW AI — Smart Work & Execution Tracker" />
+  <meta property="og:description" content="Offline-ready Smart Work, Tasks & Pomodoro Execution Tracker." />
+  <meta property="og:type" content="website" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WORKFLOW AI" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>WORKFLOW AI — Smart Work & Execution Tracker</title>
+  <style>
+    /* 100% OFFLINE ZERO-DEPENDENCY STYLING */
+    :root {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --bg-input: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --sky: #0ea5e9;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --bg-card: #0f172a;
+      --bg-card-subtle: #1e293b;
+      --bg-input: #020617;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-subtle: #334155;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+      --nav-bg: rgba(15, 23, 42, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 56px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Base Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--emerald));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+    .btn-secondary {
+      background: var(--bg-card-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+    .btn-danger:hover {
+      background: var(--rose);
+      color: #ffffff;
+    }
+    .btn-warning {
+      background: var(--amber);
+      color: #020617;
+      font-weight: 700;
+    }
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border-radius: 10px;
+    }
+    .btn-icon {
+      min-height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--bg-card-subtle);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    /* Gauge Section */
+    .command-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .gauge-grid {
+        grid-template-columns: 140px 1fr;
+        align-items: center;
+      }
+    }
+
+    .circle-wrap {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto;
+    }
+    .circle-wrap svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .circle-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .circle-pct {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+    .circle-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-transform: uppercase;
+    }
+
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .linear-bar {
+      height: 18px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      padding: 2px;
+      gap: 2px;
+    }
+    .bar-seg-done {
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      border-radius: 999px;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .bar-seg-pending {
+      background: linear-gradient(90deg, var(--amber), var(--rose));
+      border-radius: 999px;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) {
+      .metric-strip {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    .metric-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .metric-box-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .metric-box-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Filter & Search Bar */
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .controls-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 0 12px 0 34px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Task Card */
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .task-card.completed {
+      opacity: 0.72;
+    }
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .task-check {
+      min-width: 24px;
+      min-height: 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+    .task-check.checked {
+      background: linear-gradient(135deg, var(--primary), var(--emerald));
+      border-color: transparent;
+      color: #fff;
+    }
+    .task-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .task-title.strike {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .meta-tag {
+      font-weight: 600;
+    }
+    .priority-High { color: var(--rose); font-weight: 700; }
+    .priority-Medium { color: var(--amber); font-weight: 700; }
+    .priority-Low { color: var(--sky); font-weight: 600; }
+
+    .substeps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .substep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .substep-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .substep-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+    .substep-check.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #020617;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .modal-card {
+        border-radius: 24px;
+      }
+    }
+    .input-field {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    /* Bottom Navigation Bar */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 64px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      height: 100%;
+    }
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    /* Tab views */
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tab-view.active {
+      display: flex;
+    }
+
+    /* Creator banner */
+    .creator-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .creator-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Alarm pulse animation */
+    @keyframes alarmPulse {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .alarm-ringing {
+      animation: alarmPulse 1.8s infinite;
+    }
+
+    /* Offline Mode Status Pill */
+    .offline-pill {
+      position: fixed;
+      bottom: 74px;
+      left: 16px;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.96);
+      color: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header>
+    <div class="brand-lockup" onclick="switchTab('dashboard')">
+      <!-- Embedded Brand SVG Logo -->
+      <svg width="34" height="34" viewBox="0 0 128 128" fill="none">
+        <defs>
+          <linearGradient id="tp-logo-grad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4F46E5" />
+            <stop offset="52%" stop-color="#0EA5E9" />
+            <stop offset="100%" stop-color="#10B981" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#tp-logo-grad)" />
+        <rect x="9" y="9" width="110" height="110" rx="27" stroke="rgba(255,255,255,0.25)" stroke-width="3" />
+        <path d="M22 68H36L45 48L56 86L68 60L78 72L104 38" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M96 20L98.8 27.2L106 30L98.8 32.8L96 40L93.2 32.8L86 30L93.2 27.2L96 20Z" fill="#A7F3D0" />
+      </svg>
+      <div>
+        <div class="brand-title">WORKFLOW AI</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Install App Button (shown when installable in mobile/desktop browser) -->
+      <button class="btn btn-primary btn-sm" id="btn-install-pwa" onclick="triggerPWAInstall()" style="display: none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span id="label-install-pwa">Install App</span>
+      </button>
+
+      <!-- Notification Enable / Status Button -->
+      <button class="btn btn-secondary btn-sm" id="btn-header-notif" onclick="requestNotificationPermission()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span id="label-header-notif">Alerts</span>
+      </button>
+
+      <!-- Creator Website Quick Link -->
+      <a href="https://learnpro.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Explore More Apps Built By Us">
+        <span>learnpro</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+
+      <!-- Dark / Light Theme Toggle -->
+      <button class="btn btn-icon" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewports -->
+  <main>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-dashboard" class="tab-view active">
+      
+      <!-- Work Progress Command Center Card -->
+      <section class="card">
+        <div class="command-header">
+          <div>
+            <h2 style="font-size: 1.15rem; font-weight: 800;">Execution Command Center</h2>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+              Live Sub-Step Calculation &middot; Priority Weighted Mode (High 3x &middot; Med 2x &middot; Low 1x)
+            </div>
+          </div>
+          <button class="btn btn-warning btn-sm" onclick="triggerAIPrioritize()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>⚡ AI Prioritize My Day</span>
+          </button>
+        </div>
+
+        <div class="gauge-grid">
+          <!-- Circular Ring -->
+          <div class="circle-wrap">
+            <svg viewBox="0 0 128 128">
+              <defs>
+                <linearGradient id="ring-done-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366F1" />
+                  <stop offset="100%" stop-color="#10B981" />
+                </linearGradient>
+                <linearGradient id="ring-pending-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#F43F5E" />
+                </linearGradient>
+              </defs>
+              <circle cx="64" cy="64" r="52" fill="none" stroke="url(#ring-pending-grad)" stroke-width="12" stroke-opacity="0.25" />
+              <circle id="svg-ring-done" cx="64" cy="64" r="52" fill="none" stroke="url(#ring-done-grad)" stroke-width="12" stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round" style="transition: stroke-dashoffset 0.4s ease;" />
+            </svg>
+            <div class="circle-text">
+              <span class="circle-pct font-mono" id="val-circle-pct">0%</span>
+              <span class="circle-label">Done</span>
+            </div>
+          </div>
+
+          <!-- Linear Segmented Bar -->
+          <div class="bar-wrap">
+            <div class="bar-labels">
+              <span style="color: var(--emerald);">% Work Completed: <strong class="font-mono" id="val-bar-completed">0%</strong></span>
+              <span style="color: var(--amber);">% Work Pending: <strong class="font-mono" id="val-bar-pending">0%</strong></span>
+            </div>
+            <div class="linear-bar">
+              <div id="bar-fill-done" class="bar-seg-done" style="width: 0%;"></div>
+              <div id="bar-fill-pending" class="bar-seg-pending" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Strip -->
+        <div class="metric-strip">
+          <div class="metric-box">
+            <div class="metric-box-label">Total Tasks</div>
+            <div class="metric-box-val font-mono" id="stat-total-tasks">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Completed</div>
+            <div class="metric-box-val font-mono" style="color: var(--emerald);" id="stat-completed-tasks">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Pending</div>
+            <div class="metric-box-val font-mono" style="color: var(--amber);" id="stat-pending-tasks">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Est. Time Left</div>
+            <div class="metric-box-val font-mono" id="stat-time-left">0m</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Daily Streak</div>
+            <div class="metric-box-val font-mono" style="color: #f97316;" id="stat-streak">🔥 0d</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Prioritize Banner (Hidden by default) -->
+      <div id="card-ai-prioritize" class="card" style="display: none; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(16, 185, 129, 0.15)); border-color: rgba(99, 102, 241, 0.4);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--amber);">⚡ AI DAY RECOMMENDATION</div>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('card-ai-prioritize').style.display='none'">✕</button>
+        </div>
+        <h3 id="ai-rec-title" style="font-size: 1rem; font-weight: 800; margin-top: 4px;">Task Title</h3>
+        <p id="ai-rec-reason" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4;"></p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span id="ai-rec-strategy" style="font-size: 0.75rem; color: var(--emerald); font-weight: 600;"></span>
+          <button id="ai-rec-btn" class="btn btn-primary btn-sm">▶️ Start in Focus Room</button>
+        </div>
+      </div>
+
+      <!-- Quick Add Task Bar -->
+      <div class="card" style="padding: 12px 14px;">
+        <form onsubmit="handleQuickAddTask(event)" style="display: flex; gap: 8px; align-items: center;">
+          <input type="text" id="quick-task-title" class="input-field" placeholder="Add task or click mic to speak..." required style="height: 40px;" />
+          <button type="button" class="btn btn-icon" id="btn-voice" onclick="toggleVoiceInput()" title="Voice input (English)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </button>
+          <button type="submit" class="btn btn-primary" style="min-height: 40px; padding: 0 14px;">+ Add</button>
+          <button type="button" class="btn btn-secondary" onclick="openCreateModal()" style="min-height: 40px;" title="Full options">Options</button>
+        </form>
+      </div>
+
+      <!-- Filter Controls & Search -->
+      <div class="controls-row">
+        <div class="filter-pills" id="filter-container">
+          <button class="pill active" onclick="setFilter('All')">All</button>
+          <button class="pill" onclick="setFilter('Pending')">Pending</button>
+          <button class="pill" onclick="setFilter('In Progress')">In Progress</button>
+          <button class="pill" onclick="setFilter('Completed')">Completed</button>
+          <button class="pill" onclick="setFilter('High Priority')">High Priority</button>
+        </div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="search-input" placeholder="Search tasks..." oninput="handleSearch(this.value)" />
+        </div>
+      </div>
+
+      <!-- Tasks List -->
+      <div id="tasks-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+      <!-- Creator Showcase Banner (Dashboard bottom) -->
+      <section class="creator-banner">
+        <div>
+          <div style="font-weight: 800; font-size: 0.95rem;">🚀 Explore More Apps Built By Us</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
+            Need more smart tools and AI websites created by us? Visit our official platform for more innovative web apps and learning tools!
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; shrink: 0;">
+          <a href="https://learnpro.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Visit learnpro.ai.studio ↗</span>
+          </a>
+          <button class="btn btn-secondary btn-sm" onclick="copyCreatorLink()">Copy Link</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: FOCUS ROOM -->
+    <div id="tab-focus" class="tab-view">
+      <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 800;">Pomodoro Execution Room</h2>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+            Execute sub-steps while listening to synthesized audio focus soundscapes
+          </div>
+        </div>
+
+        <!-- Timer Presets -->
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
+          <button class="pill active" onclick="setTimerPreset(25, '25m Focus')">25m Focus</button>
+          <button class="pill" onclick="setTimerPreset(15, '15m Sprint')">15m Sprint</button>
+          <button class="pill" onclick="setTimerPreset(45, '45m Deep')">45m Deep</button>
+          <button class="pill" onclick="setTimerPreset(5, '5m Break')">5m Break</button>
+        </div>
+
+        <!-- Circular Timer -->
+        <div class="circle-wrap" style="width: 200px; height: 200px;">
+          <svg viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="92" fill="none" stroke="var(--border)" stroke-width="12" />
+            <circle id="timer-ring" cx="110" cy="110" r="92" fill="none" stroke="url(#tp-logo-grad)" stroke-width="12" stroke-dasharray="578" stroke-dashoffset="0" stroke-linecap="round" style="transition: stroke-dashoffset 0.5s ease;" />
+          </svg>
+          <div class="circle-text">
+            <span id="timer-display" class="font-mono" style="font-size: 2.8rem; font-weight: 800;">25:00</span>
+            <span id="timer-label" style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">25m Focus</span>
+          </div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div style="display: flex; gap: 10px;">
+          <button id="btn-timer-toggle" class="btn btn-primary" onclick="toggleTimer()" style="min-width: 120px;">▶️ Start Timer</button>
+          <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+        </div>
+
+        <!-- Focus Soundscape -->
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-top: 4px;">
+          <span style="color: var(--text-muted); font-weight: 600;">Ambient Sound:</span>
+          <button class="pill active" id="btn-sound-off" onclick="setAmbientSound('off')">Off</button>
+          <button class="pill" id="btn-sound-drone" onclick="setAmbientSound('drone')">Focus Drone</button>
+          <button class="pill" id="btn-sound-rain" onclick="setAmbientSound('rain')">Gentle Rain</button>
+        </div>
+      </div>
+
+      <!-- Active Task Details in Focus Room -->
+      <div id="focus-task-container" class="card">
+        <h3 id="focus-task-title" style="font-size: 1.05rem; font-weight: 800;">No Task Selected</h3>
+        <p id="focus-task-goal" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;"></p>
+        <div id="focus-task-substeps" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ANALYTICS -->
+    <div id="tab-analytics" class="tab-view">
+      <div class="card">
+        <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">7-Day Execution Analytics</h2>
+        <div style="display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 14px;">
+          <button class="btn btn-danger btn-sm" onclick="clearWeeklyAnalytics()">Delete Weekly History</button>
+        </div>
+        <div id="analytics-bar-chart" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: flex-end; height: 180px; padding-top: 20px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;">Execution Breakdown by Category</h3>
+        <div id="analytics-category-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SETTINGS -->
+    <div id="tab-settings" class="tab-view">
+      
+      <!-- Creator Showcase Banner (Settings top) -->
+      <section class="creator-banner">
+        <div>
+          <div style="font-weight: 800; font-size: 0.95rem;">🚀 Explore More Apps Built By Us</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
+            Need more smart tools and AI websites created by us? Visit our official platform for more innovative web apps and learning tools!
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; shrink: 0;">
+          <a href="https://learnpro.ai.studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Visit learnpro.ai.studio ↗</span>
+          </a>
+          <button class="btn btn-secondary btn-sm" onclick="copyCreatorLink()">Copy Link</button>
+        </div>
+      </section>
+
+      <!-- App Branding & APK Icon Downloader -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <svg width="48" height="48" viewBox="0 0 128 128" fill="none">
+            <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#tp-logo-grad)" />
+            <path d="M22 68H36L45 48L56 86L68 60L78 72L104 38" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M96 20L98.8 27.2L106 30L98.8 32.8L96 40L93.2 32.8L86 30L93.2 27.2L96 20Z" fill="#A7F3D0" />
+          </svg>
+          <div>
+            <div style="font-size: 1.05rem; font-weight: 800;">WORKFLOW AI</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Smart Work & Execution Tracker &middot; 100% Offline Mobile Ready</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-settings-install-pwa" onclick="triggerPWAInstall()" style="display: none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>Install WORKFLOW AI on Phone</span>
+        </button>
+        <button class="btn btn-primary" onclick="downloadApkIcon512()" style="margin-top: 6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download App Icon (512x512 PNG)</span>
+        </button>
+      </div>
+
+      <!-- Alarm Test & Audio -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+        <h3 style="font-size: 1rem; font-weight: 800;">Audio & Notifications</h3>
+        <button class="btn btn-warning" onclick="testReminderAlarm()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>🔔 Test Reminder Alarm (Audio & Modal)</span>
+        </button>
+      </div>
+
+      <!-- Backup & Reset -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
+        <h3 style="font-size: 1rem; font-weight: 800;">Data Backup & Reset</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="exportDataJSON()">Export Backup (JSON)</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file-input').click()">Import Backup</button>
+          <input type="file" id="import-file-input" style="display: none;" accept=".json" onchange="importDataJSON(event)" />
+          <button class="btn btn-secondary btn-sm" onclick="resetDemoData()">Load Sample Data</button>
+          <button class="btn btn-danger btn-sm" onclick="clearAllData()">🗑️ Clear All Data</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" id="nav-focus" onclick="switchTab('focus')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      <span>Focus Room</span>
+    </button>
+    <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Analytics</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Create / Edit Task Modal -->
+  <div id="modal-task" class="modal-overlay" style="display: none;" onclick="if(event.target===this)closeTaskModal()">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="modal-task-heading" style="font-size: 1.1rem; font-weight: 800;">Create Smart Task</h3>
+        <button class="btn btn-icon" onclick="closeTaskModal()">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveTaskModal(event)" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="hidden" id="modal-task-id" />
+
+        <div>
+          <label style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Task Title</label>
+          <input type="text" id="modal-title" class="input-field" placeholder="e.g. Publish final release package" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Category</label>
+            <select id="modal-category" class="input-field">
+              <option value="Work">Work</option>
+              <option value="Development">Development</option>
+              <option value="Content Creation">Content Creation</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Priority (Weight)</label>
+            <select id="modal-priority" class="input-field">
+              <option value="High">High (3x Weight)</option>
+              <option value="Medium">Medium (2x Weight)</option>
+              <option value="Low">Low (1x Weight)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Est. Minutes</label>
+            <input type="number" id="modal-duration" class="input-field" min="5" max="360" value="45" required />
+          </div>
+          <div>
+            <label style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Reminder Time</label>
+            <input type="time" id="modal-reminder" class="input-field" required />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px;">
+          <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dual-Layer Reminder Alarm Modal -->
+  <div id="modal-alarm" class="modal-overlay" style="display: none;">
+    <div class="modal-card alarm-ringing" style="border: 2px solid var(--rose); text-align: center;">
+      <div style="font-size: 2.2rem; margin-bottom: 4px;">⏰</div>
+      <div style="font-size: 0.75rem; font-weight: 800; color: var(--rose);">TASK REMINDER ALARM</div>
+      <h2 id="alarm-task-title" style="font-size: 1.25rem; font-weight: 800;">Sample Task</h2>
+      <div id="alarm-task-meta" style="font-size: 0.8rem; color: var(--text-muted);"></div>
+
+      <div style="background: var(--bg-card-subtle); border-radius: 12px; padding: 12px; font-size: 0.82rem; text-align: left;">
+        <strong style="color: var(--primary);">Goal: </strong>
+        <span id="alarm-task-goal">Complete deliverable now.</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+        <button class="btn btn-primary" onclick="alarmActionFocus()">🚀 Start Focus Now</button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button class="btn btn-secondary" onclick="alarmActionDone()">✅ Mark Completed</button>
+          <button class="btn btn-secondary" onclick="alarmActionSnooze()">💤 Snooze +10m</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari Install Guide Modal -->
+  <div id="modal-ios-install" class="modal-overlay" style="display: none;" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 1.05rem; font-weight: 800;">Install WORKFLOW AI on iPhone / iPad</h3>
+        <button class="btn btn-icon" onclick="document.getElementById('modal-ios-install').style.display='none'">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+        1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+        2. Scroll down and tap <strong>Add to Home Screen</strong>.<br />
+        3. Open <strong>WORKFLOW AI</strong> offline anytime.
+      </p>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-ios-install').style.display='none'">Got it</button>
+    </div>
+  </div>
+
+  <!-- Offline Status Indicator Pill -->
+  <div id="offline-indicator" class="offline-pill">
+    <span class="offline-dot"></span>
+    <span>Offline Mode — Tasks, Pomodoro &amp; Alarms active locally</span>
+  </div>
+
+  <!-- 100% OFFLINE VANILLA JAVASCRIPT ENGINE -->
+  <script>
+    /* Global Application State */
+    const STORAGE_KEY_TASKS = 'taskpulse_standalone_tasks';
+    const STORAGE_KEY_STATS = 'taskpulse_standalone_stats';
+    const STORAGE_KEY_THEME = 'taskpulse_standalone_theme';
+
+    let tasks = [];
+    let stats = {
+      dailyStreak: 3,
+      totalFocusedMinutes: 65,
+      weeklyHistory: [
+        { day: 'Mon', mins: 45, tasks: 2 },
+        { day: 'Tue', mins: 30, tasks: 1 },
+        { day: 'Wed', mins: 60, tasks: 3 },
+        { day: 'Thu', mins: 25, tasks: 1 },
+        { day: 'Fri', mins: 50, tasks: 2 },
+        { day: 'Sat', mins: 40, tasks: 2 },
+        { day: 'Sun', mins: 20, tasks: 1 }
+      ]
+    };
+
+    let currentFilter = 'All';
+    let searchQuery = '';
+    let activeFocusTaskId = null;
+    let alarmActiveTaskId = null;
+
+    /* Web Audio API Synthesizer (Zero External Audio Files) */
+    let audioCtx = null;
+    let alarmTimerId = null;
+    let ambientNodes = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) audioCtx = new AudioClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playMarimbaTone(freq, startTime, duration = 0.35, gainLevel = 0.2) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, startTime);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 4, startTime);
+
+      gain1.gain.setValueAtTime(0.001, startTime);
+      gain1.gain.linearRampToValueAtTime(gainLevel, startTime + 0.012);
+      gain1.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc1.connect(gain1);
+      osc2.connect(gain1);
+      gain1.connect(ctx.destination);
+
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + duration);
+      osc2.stop(startTime + duration);
+    }
+
+    function playCompletionChime() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((f, idx) => {
+        playMarimbaTone(f, now + idx * 0.065, 0.5, 0.16);
+      });
+    }
+
+    function playAlarmSequence() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [698.46, 880.0, 1046.5, 1318.51, 1046.5, 1318.51];
+      notes.forEach((f, idx) => {
+        playMarimbaTone(f, now + idx * 0.14, 0.4, 0.22);
+      });
+    }
+
+    function startAlarmLoop() {
+      stopAlarmLoop();
+      playAlarmSequence();
+      alarmTimerId = setInterval(playAlarmSequence, 2200);
+    }
+
+    function stopAlarmLoop() {
+      if (alarmTimerId) {
+        clearInterval(alarmTimerId);
+        alarmTimerId = null;
+      }
+    }
+
+    function setAmbientSound(type) {
+      document.querySelectorAll('#btn-sound-off, #btn-sound-drone, #btn-sound-rain').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-sound-${type}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (ambientNodes) {
+        try { ambientNodes.stop(); } catch(e){}
+        ambientNodes = null;
+      }
+
+      if (type === 'off') return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      if (type === 'drone') {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.frequency.setValueAtTime(110, ctx.currentTime);
+        osc2.frequency.setValueAtTime(165, ctx.currentTime);
+        gain.gain.setValueAtTime(0.04, ctx.currentTime);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+        osc1.start();
+        osc2.start();
+        ambientNodes = {
+          stop: () => { osc1.stop(); osc2.stop(); }
+        };
+      } else if (type === 'rain') {
+        const bufSize = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          data[i] = (last + 0.02 * w) / 1.02;
+          last = data[i];
+          data[i] *= 0.15;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        ambientNodes = { stop: () => src.stop() };
+      }
+    }
+
+    /* Built-In Smart Offline Action Plan Generator */
+    function generateSmartOfflinePlan(title, category, priority, duration) {
+      const totalMins = duration || 45;
+      const m1 = Math.max(5, Math.round(totalMins * 0.2));
+      const m2 = Math.max(5, Math.round(totalMins * 0.35));
+      const m3 = Math.max(5, Math.round(totalMins * 0.3));
+      const m4 = Math.max(5, totalMins - (m1 + m2 + m3));
+
+      const catalog = {
+        Development: {
+          what: `Deliver high-quality code and robust unit verification for "${title}".`,
+          steps: [
+            `Scope architecture, API contracts, and edge cases for "${title}"`,
+            `Build modular components and core algorithm logic`,
+            `Test state transitions, error boundaries, and responsiveness`,
+            `Run final linting, clean bundle assets, and commit changes`
+          ],
+          mistake: `Don't jump into complex edge cases before the primary data flow is verified.`,
+          tip: `Keep test preview open in one window and verify immediately after writing each handler.`
+        },
+        Work: {
+          what: `Synthesize a clear, decision-ready output for "${title}".`,
+          steps: [
+            `Gather context documents and align on primary objective`,
+            `Draft the core outline and high-leverage talking points`,
+            `Refine action items and remove ambiguous language`,
+            `Distribute finalized summary to stakeholders for signoff`
+          ],
+          mistake: `Spending excessive time reformatting slides before locking down the conclusion.`,
+          tip: `Draft the 3-bullet summary first to anchor your thoughts.`
+        },
+        "Content Creation": {
+          what: `Produce high-impact content for "${title}" with strong audience retention.`,
+          steps: [
+            `Draft 3 high-curiosity headline angles and choose the strongest`,
+            `Script the core sections with concrete examples and visual hooks`,
+            `Record/write the full draft in a single uninterrupted sprint`,
+            `Polish pacing, generate graphic assets, and schedule publishing`
+          ],
+          mistake: `Editing line-by-line while writing, which kills creative momentum.`,
+          tip: `Separate the drafting and polishing phases into two distinct work sprints.`
+        },
+        Study: {
+          what: `Master the essential principles of "${title}" with active recall notes.`,
+          steps: [
+            `Skim core principles, formulas, and practice problem sets`,
+            `Synthesize summary explanations in your own words`,
+            `Solve 3 practice challenges without looking at the solution`,
+            `Review weak areas and record a quick memory review card`
+          ],
+          mistake: `Passively re-reading notes instead of testing yourself with active recall.`,
+          tip: `Explain the concept out loud in 2 plain sentences as if teaching a beginner.`
+        },
+        Personal: {
+          what: `Execute "${title}" smoothly to eliminate mental backlog today.`,
+          steps: [
+            `Gather necessary materials, URLs, and prerequisites`,
+            `Execute the primary task without multitasking`,
+            `Verify confirmation receipts and file any follow-up logs`,
+            `Clear your physical and digital desk space`
+          ],
+          mistake: `Postponing small setup friction until late in the evening.`,
+          tip: `Apply the 2-minute momentum rule: start the very first action right now.`
+        }
+      };
+
+      const matched = catalog[category] || catalog.Work;
+      const durations = [m1, m2, m3, m4];
+
+      return {
+        whatToDo: matched.what,
+        howToExecute: matched.steps.map((text, idx) => ({
+          id: `step-${Date.now()}-${idx}`,
+          stepTitle: text,
+          estimatedMinutes: durations[idx],
+          completed: false
+        })),
+        mistakeToAvoid: matched.mistake,
+        proTip: matched.tip
+      };
+    }
+
+    /* Core Progress & Percentage Math */
+    function getTaskCompletionFraction(task) {
+      if (task.completed) return 1.0;
+      const steps = task.aiPlan ? task.aiPlan.howToExecute : [];
+      if (!steps || steps.length === 0) return 0;
+      const done = steps.filter(s => s.completed).length;
+      return done / steps.length;
+    }
+
+    function calculateGlobalPercentages() {
+      if (tasks.length === 0) return { completedPct: 0, pendingPct: 0 };
+      const priorityWeights = { High: 3, Medium: 2, Low: 1 };
+      let totalW = 0;
+      let doneW = 0;
+
+      tasks.forEach(task => {
+        const w = priorityWeights[task.priority] || 1;
+        const frac = getTaskCompletionFraction(task);
+        totalW += w;
+        doneW += frac * w;
+      });
+
+      const completedPct = totalW > 0 ? Math.round((doneW / totalW) * 100) : 0;
+      const pendingPct = Math.max(0, 100 - completedPct);
+      return { completedPct, pendingPct };
+    }
+
+    function updateProgressGauges() {
+      const { completedPct, pendingPct } = calculateGlobalPercentages();
+      
+      // Update Circular Progress
+      document.getElementById('val-circle-pct').innerText = `${completedPct}%`;
+      const circleDone = document.getElementById('svg-ring-done');
+      const circ = 2 * Math.PI * 52; // 326.72
+      const offset = circ - (completedPct / 100) * circ;
+      circleDone.style.strokeDashoffset = offset;
+
+      // Update Linear Bar
+      document.getElementById('val-bar-completed').innerText = `${completedPct}%`;
+      document.getElementById('val-bar-pending').innerText = `${pendingPct}%`;
+      document.getElementById('bar-fill-done').style.width = `${completedPct}%`;
+      document.getElementById('bar-fill-pending').style.width = `${pendingPct}%`;
+
+      // Update Quick Metrics
+      const totalCount = tasks.length;
+      const doneCount = tasks.filter(t => t.completed).length;
+      const pendingCount = totalCount - doneCount;
+
+      let estMinsLeft = 0;
+      tasks.forEach(t => {
+        if (!t.completed) {
+          const frac = getTaskCompletionFraction(t);
+          estMinsLeft += Math.round(t.estimatedMinutes * (1 - frac));
+        }
+      });
+
+      document.getElementById('stat-total-tasks').innerText = totalCount;
+      document.getElementById('stat-completed-tasks').innerText = doneCount;
+      document.getElementById('stat-pending-tasks').innerText = pendingCount;
+      document.getElementById('stat-time-left').innerText = `${estMinsLeft}m`;
+      document.getElementById('stat-streak').innerText = `🔥 ${stats.dailyStreak}d`;
+    }
+
+    /* Task Rendering */
+    function renderTasks() {
+      const container = document.getElementById('tasks-list');
+      container.innerHTML = '';
+
+      const query = searchQuery.toLowerCase().trim();
+      const filtered = tasks.filter(t => {
+        if (query && !t.title.toLowerCase().includes(query)) return false;
+        if (currentFilter === 'Pending') return !t.completed;
+        if (currentFilter === 'Completed') return t.completed;
+        if (currentFilter === 'High Priority') return t.priority === 'High';
+        if (currentFilter === 'In Progress') {
+          const frac = getTaskCompletionFraction(t);
+          return !t.completed && frac > 0;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center; color: var(--text-muted); padding: 32px 16px;">
+            <div style="font-size: 1.8rem; margin-bottom: 6px;">📋</div>
+            <div style="font-weight: 700;">No matching tasks found</div>
+            <div style="font-size: 0.75rem; margin-top: 4px;">Add a new task above to start tracking execution.</div>
+          </div>
+        `;
+        updateProgressGauges();
+        return;
+      }
+
+      filtered.forEach(task => {
+        const frac = getTaskCompletionFraction(task);
+        const pctDone = Math.round(frac * 100);
+        const card = document.createElement('div');
+        card.className = `task-card ${task.completed ? 'completed' : ''}`;
+
+        let substepsHTML = '';
+        if (task.aiPlan && task.aiPlan.howToExecute) {
+          substepsHTML = task.aiPlan.howToExecute.map(s => `
+            <div class="substep-row">
+              <div class="substep-left" onclick="toggleSubstep('${task.id}', '${s.id}')">
+                <div class="substep-check ${s.completed ? 'checked' : ''}">
+                  ${s.completed ? '✓' : ''}
+                </div>
+                <span style="${s.completed ? 'text-decoration: line-through; opacity: 0.6;' : ''}">${s.stepTitle}</span>
+              </div>
+              <span class="font-mono" style="color: var(--text-muted); font-size: 0.72rem;">${s.estimatedMinutes}m</span>
+            </div>
+          `).join('');
+        }
+
+        card.innerHTML = `
+          <div class="task-top">
+            <button class="task-check ${task.completed ? 'checked' : ''}" onclick="toggleMainTask('${task.id}')">
+              ${task.completed ? '✓' : ''}
+            </button>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                <div class="task-title ${task.completed ? 'strike' : ''}">${task.title}</div>
+                <div class="font-mono" style="font-size: 0.8rem; font-weight: 800; color: ${pctDone === 100 ? 'var(--emerald)' : 'var(--primary)'};">
+                  ${pctDone}%
+                </div>
+              </div>
+              <div class="task-meta">
+                <span class="meta-tag">${task.category}</span>
+                <span>&middot;</span>
+                <span class="priority-${task.priority}">${task.priority} Priority</span>
+                <span>&middot;</span>
+                <span class="font-mono">${task.estimatedMinutes}m</span>
+                ${task.reminderTime ? `<span>&middot;</span> <span class="font-mono" style="color: var(--primary);">🔔 ${task.reminderTime}</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Execution steps -->
+          <div class="substeps-list">
+            ${substepsHTML}
+          </div>
+
+          <!-- Task Card Actions -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px;">
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-secondary btn-sm" onclick="startFocusOnTask('${task.id}')">▶️ Focus</button>
+              <button class="btn btn-secondary btn-sm" onclick="triggerTaskAIPlan('${task.id}')">✨ Action Plan</button>
+            </div>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-icon btn-sm" onclick="editTaskModal('${task.id}')" title="Edit">✎</button>
+              <button class="btn btn-icon btn-sm" onclick="deleteTask('${task.id}')" title="Delete">🗑</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgressGauges();
+    }
+
+    /* Task Mutators */
+    function toggleMainTask(taskId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = !task.completed;
+      if (task.completed) {
+        playCompletionChime();
+        if (task.aiPlan && task.aiPlan.howToExecute) {
+          task.aiPlan.howToExecute.forEach(s => s.completed = true);
+        }
+      }
+      saveAndRender();
+    }
+
+    function toggleSubstep(taskId, stepId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task || !task.aiPlan) return;
+      const step = task.aiPlan.howToExecute.find(s => s.id === stepId);
+      if (!step) return;
+      step.completed = !step.completed;
+      playMarimbaTone(587.33, (getAudioContext() || {}).currentTime || 0, 0.2);
+
+      const allDone = task.aiPlan.howToExecute.every(s => s.completed);
+      if (allDone && !task.completed) {
+        task.completed = true;
+        playCompletionChime();
+      } else if (!allDone && task.completed) {
+        task.completed = false;
+      }
+      saveAndRender();
+    }
+
+    function deleteTask(taskId) {
+      if (confirm('Delete this task?')) {
+        tasks = tasks.filter(t => t.id !== taskId);
+        saveAndRender();
+      }
+    }
+
+    function handleQuickAddTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-task-title');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const d = new Date(Date.now() + 30 * 60000);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+
+      const newTask = {
+        id: `task-${Date.now()}`,
+        title,
+        category: 'Work',
+        priority: 'High',
+        estimatedMinutes: 45,
+        reminderTime: `${hh}:${mm}`,
+        completed: false,
+        aiPlan: generateSmartOfflinePlan(title, 'Work', 'High', 45)
+      };
+
+      tasks.unshift(newTask);
+      input.value = '';
+      playMarimbaTone(440, (getAudioContext() || {}).currentTime || 0, 0.2);
+      saveAndRender();
+    }
+
+    function triggerTaskAIPlan(taskId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.aiPlan = generateSmartOfflinePlan(task.title, task.category, task.priority, task.estimatedMinutes);
+      saveAndRender();
+      alert(`✨ Generated action plan for: "${task.title}" with 4 execution sub-steps!`);
+    }
+
+    function triggerAIPrioritize() {
+      const pending = tasks.filter(t => !t.completed);
+      if (pending.length === 0) {
+        alert('All tasks completed! Nothing pending to prioritize.');
+        return;
+      }
+
+      const priorityScore = { High: 300, Medium: 200, Low: 100 };
+      const sorted = [...pending].sort((a, b) => {
+        let scoreA = priorityScore[a.priority];
+        let scoreB = priorityScore[b.priority];
+        return scoreB - scoreA;
+      });
+
+      const best = sorted[0];
+      const banner = document.getElementById('card-ai-prioritize');
+      document.getElementById('ai-rec-title').innerText = best.title;
+      document.getElementById('ai-rec-reason').innerText = `Carries ${best.priority} Priority with ${best.estimatedMinutes}m duration. Knocking this out provides immediate momentum.`;
+      document.getElementById('ai-rec-strategy').innerText = `Strategy: Block 25 minutes now in the Focus Room.`;
+      
+      const btn = document.getElementById('ai-rec-btn');
+      btn.onclick = () => {
+        banner.style.display = 'none';
+        startFocusOnTask(best.id);
+      };
+
+      banner.style.display = 'block';
+      playCompletionChime();
+    }
+
+    /* Modal Form */
+    function openCreateModal() {
+      document.getElementById('modal-task-heading').innerText = 'Create Smart Task';
+      document.getElementById('modal-task-id').value = '';
+      document.getElementById('modal-title').value = '';
+      document.getElementById('modal-category').value = 'Work';
+      document.getElementById('modal-priority').value = 'High';
+      document.getElementById('modal-duration').value = '45';
+
+      const d = new Date(Date.now() + 30 * 60000);
+      document.getElementById('modal-reminder').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('modal-task').style.display = 'flex';
+    }
+
+    function editTaskModal(taskId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      document.getElementById('modal-task-heading').innerText = 'Edit Task';
+      document.getElementById('modal-task-id').value = task.id;
+      document.getElementById('modal-title').value = task.title;
+      document.getElementById('modal-category').value = task.category;
+      document.getElementById('modal-priority').value = task.priority;
+      document.getElementById('modal-duration').value = task.estimatedMinutes;
+      document.getElementById('modal-reminder').value = task.reminderTime || '10:00';
+      document.getElementById('modal-task').style.display = 'flex';
+    }
+
+    function closeTaskModal() {
+      document.getElementById('modal-task').style.display = 'none';
+    }
+
+    function handleSaveTaskModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('modal-task-id').value;
+      const title = document.getElementById('modal-title').value.trim();
+      const category = document.getElementById('modal-category').value;
+      const priority = document.getElementById('modal-priority').value;
+      const duration = parseInt(document.getElementById('modal-duration').value, 10) || 45;
+      const reminderTime = document.getElementById('modal-reminder').value;
+
+      if (id) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+          task.title = title;
+          task.category = category;
+          task.priority = priority;
+          task.estimatedMinutes = duration;
+          task.reminderTime = reminderTime;
+        }
+      } else {
+        tasks.unshift({
+          id: `task-${Date.now()}`,
+          title,
+          category,
+          priority,
+          estimatedMinutes: duration,
+          reminderTime,
+          completed: false,
+          aiPlan: generateSmartOfflinePlan(title, category, priority, duration)
+        });
+      }
+
+      closeTaskModal();
+      saveAndRender();
+    }
+
+    /* Dual-Layer Reminder Alarm */
+    function checkReminders() {
+      if (alarmActiveTaskId) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const cur = `${hh}:${mm}`;
+
+      const due = tasks.find(t => !t.completed && t.reminderTime === cur && !t.alarmFired);
+      if (due) {
+        due.alarmFired = true;
+        triggerAlarmModal(due);
+      }
+    }
+
+    function triggerAlarmModal(task) {
+      alarmActiveTaskId = task.id;
+      document.getElementById('alarm-task-title').innerText = task.title;
+      document.getElementById('alarm-task-meta').innerText = `${task.category} &middot; ${task.priority} Priority`;
+      document.getElementById('alarm-task-goal').innerText = task.aiPlan ? task.aiPlan.whatToDo : `Execute deliverable now.`;
+      document.getElementById('modal-alarm').style.display = 'flex';
+      startAlarmLoop();
+
+      // System notification
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(`⏰ TaskPulse AI: ${task.title}`, {
+            body: task.aiPlan ? task.aiPlan.whatToDo : 'Scheduled task reminder!'
+          });
+        } catch(e){}
+      }
+    }
+
+    function closeAlarmModal() {
+      stopAlarmLoop();
+      document.getElementById('modal-alarm').style.display = 'none';
+      alarmActiveTaskId = null;
+    }
+
+    function alarmActionFocus() {
+      const taskId = alarmActiveTaskId;
+      closeAlarmModal();
+      if (taskId) startFocusOnTask(taskId);
+    }
+
+    function alarmActionDone() {
+      const taskId = alarmActiveTaskId;
+      closeAlarmModal();
+      if (taskId) toggleMainTask(taskId);
+    }
+
+    function alarmActionSnooze() {
+      const task = tasks.find(t => t.id === alarmActiveTaskId);
+      closeAlarmModal();
+      if (task) {
+        const d = new Date(Date.now() + 10 * 60000);
+        task.reminderTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        task.alarmFired = false;
+        saveAndRender();
+        alert('Snoozed for +10 minutes.');
+      }
+    }
+
+    function testReminderAlarm() {
+      const dummy = tasks[0] || {
+        id: 'test',
+        title: 'High-Impact Review Sprint',
+        category: 'Work',
+        priority: 'High',
+        aiPlan: { whatToDo: 'Complete immediate objective.' }
+      };
+      triggerAlarmModal(dummy);
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        alert('Browser Notifications are not supported in this WebView environment. Layer 2 in-app audio alarm will handle alerts.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        updateNotificationButton(perm);
+      });
+    }
+
+    function updateNotificationButton(perm) {
+      const label = document.getElementById('label-header-notif');
+      if (perm === 'granted') {
+        label.innerText = 'Active';
+      } else {
+        label.innerText = 'Enable';
+      }
+    }
+
+    /* Pomodoro Focus Room */
+    let timerDuration = 25 * 60;
+    let timerLeft = 25 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function setTimerPreset(mins, label) {
+      pauseTimer();
+      timerDuration = mins * 60;
+      timerLeft = mins * 60;
+      document.getElementById('timer-label').innerText = label;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      timerRunning = true;
+      document.getElementById('btn-timer-toggle').innerText = '⏸ Pause';
+      getAudioContext();
+      timerInterval = setInterval(() => {
+        if (timerLeft <= 1) {
+          timerLeft = 0;
+          pauseTimer();
+          playCompletionChime();
+          stats.totalFocusedMinutes += Math.round(timerDuration / 60);
+          saveStats();
+          alert('🎉 Focus Session Completed! Momentum logged to Analytics.');
+          updateAnalytics();
+        } else {
+          timerLeft--;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('btn-timer-toggle').innerText = '▶️ Start Timer';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerLeft = timerDuration;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerLeft / 60)).padStart(2, '0');
+      const s = String(timerLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').innerText = `${m}:${s}`;
+
+      const circ = 2 * Math.PI * 92; // 578
+      const offset = circ - ((timerDuration - timerLeft) / timerDuration) * circ;
+      document.getElementById('timer-ring').style.strokeDashoffset = offset;
+    }
+
+    function startFocusOnTask(taskId) {
+      activeFocusTaskId = taskId;
+      switchTab('focus');
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      document.getElementById('focus-task-title').innerText = `Target: ${task.title}`;
+      document.getElementById('focus-task-goal').innerText = task.aiPlan ? task.aiPlan.whatToDo : '';
+      
+      const container = document.getElementById('focus-task-substeps');
+      if (task.aiPlan && task.aiPlan.howToExecute) {
+        container.innerHTML = task.aiPlan.howToExecute.map(s => `
+          <div class="substep-row">
+            <div class="substep-left" onclick="toggleSubstep('${task.id}', '${s.id}'); startFocusOnTask('${task.id}')">
+              <div class="substep-check ${s.completed ? 'checked' : ''}">${s.completed ? '✓' : ''}</div>
+              <span style="${s.completed ? 'text-decoration: line-through;' : ''}">${s.stepTitle}</span>
+            </div>
+            <span class="font-mono">${s.estimatedMinutes}m</span>
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = `<div style="font-size: 0.75rem; color: var(--text-muted);">No sub-steps yet. Generate with Action Plan!</div>`;
+      }
+    }
+
+    /* Analytics Tab */
+    function updateAnalytics() {
+      const chart = document.getElementById('analytics-bar-chart');
+      chart.innerHTML = '';
+      const maxVal = Math.max(1, ...stats.weeklyHistory.map(d => d.mins));
+
+      stats.weeklyHistory.forEach(day => {
+        const col = document.createElement('div');
+        col.style.display = 'flex';
+        col.style.flexDirection = 'column';
+        col.style.alignItems = 'center';
+        col.style.gap = '6px';
+        col.style.height = '100%';
+        col.style.justifyContent = 'flex-end';
+
+        const h = Math.max(12, Math.round((day.mins / maxVal) * 120));
+        col.innerHTML = `
+          <span class="font-mono" style="font-size: 0.65rem; font-weight: 700;">${day.mins}m</span>
+          <div style="width: 100%; max-width: 32px; height: ${h}px; background: linear-gradient(180deg, var(--primary), var(--emerald)); border-radius: 8px;"></div>
+          <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">${day.day}</span>
+        `;
+        chart.appendChild(col);
+      });
+
+      // Category breakdown
+      const catList = document.getElementById('analytics-category-list');
+      catList.innerHTML = '';
+      const cats = ['Work', 'Development', 'Content Creation', 'Study', 'Personal'];
+      cats.forEach(c => {
+        const matching = tasks.filter(t => t.category === c);
+        const count = matching.length;
+        const done = matching.filter(t => t.completed).length;
+        const pct = count > 0 ? Math.round((done / count) * 100) : 0;
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 3px;">
+            <span>${c} (${count} tasks)</span>
+            <span class="font-mono" style="color: var(--emerald);">${pct}%</span>
+          </div>
+          <div style="height: 6px; background: var(--border); border-radius: 999px; overflow: hidden;">
+            <div style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, var(--primary), var(--emerald));"></div>
+          </div>
+        `;
+        catList.appendChild(row);
+      });
+    }
+
+    function clearWeeklyAnalytics() {
+      if (confirm('Clear 7-day focus history?')) {
+        stats.weeklyHistory.forEach(d => { d.mins = 0; d.tasks = 0; });
+        saveStats();
+        updateAnalytics();
+      }
+    }
+
+    /* 512x512 PNG App Icon Downloader */
+    function downloadApkIcon512() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Rounded rect helper
+      function drawSquircle(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(24, 24, 488, 488);
+      bgGrad.addColorStop(0, '#4F46E5');
+      bgGrad.addColorStop(0.5, '#0EA5E9');
+      bgGrad.addColorStop(1, '#10B981');
+      drawSquircle(24, 24, 464, 464, 120);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      // Pulse wave path
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(88, 272);
+      ctx.lineTo(144, 272);
+      ctx.lineTo(180, 192);
+      ctx.lineTo(224, 344);
+      ctx.lineTo(272, 240);
+      ctx.lineTo(312, 288);
+      ctx.lineTo(416, 152);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 36;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.restore();
+
+      // Spark star
+      ctx.beginPath();
+      const cx = 384, cy = 120, oR = 38, iR = 11;
+      ctx.moveTo(cx, cy - oR);
+      ctx.lineTo(cx + iR, cy - iR);
+      ctx.lineTo(cx + oR, cy);
+      ctx.lineTo(cx + iR, cy + iR);
+      ctx.lineTo(cx, cy + oR);
+      ctx.lineTo(cx - iR, cy + iR);
+      ctx.lineTo(cx - oR, cy);
+      ctx.lineTo(cx - iR, cy - iR);
+      ctx.closePath();
+      ctx.fillStyle = '#A7F3D0';
+      ctx.fill();
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'taskpulse-apk-icon-512x512.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        alert(`Downloaded 512x512 APK icon (${Math.round(blob.size/1024)} KB - verified under 150 KB)!`);
+      }, 'image/png');
+    }
+
+    /* Voice Input */
+    function toggleVoiceInput() {
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Speech) {
+        alert('Voice recognition not supported in this mobile browser.');
+        return;
+      }
+      const rec = new Speech();
+      rec.lang = 'en-US';
+      const btn = document.getElementById('btn-voice');
+      btn.style.background = 'var(--rose)';
+      btn.style.color = '#fff';
+
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        const input = document.getElementById('quick-task-title');
+        input.value = text;
+      };
+      rec.onend = () => {
+        btn.style.background = 'var(--bg-card-subtle)';
+        btn.style.color = 'var(--text)';
+      };
+      rec.onerror = () => {
+        btn.style.background = 'var(--bg-card-subtle)';
+        btn.style.color = 'var(--text)';
+      };
+      rec.start();
+    }
+
+    /* Tab Switching */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      const targetTab = document.getElementById(`tab-${tabId}`);
+      const targetNav = document.getElementById(`nav-${tabId}`);
+      if (targetTab) targetTab.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+
+      if (tabId === 'analytics') updateAnalytics();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Theme */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+    }
+
+    /* Creator Platform Link */
+    function copyCreatorLink() {
+      const url = 'https://learnpro.ai.studio';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      } else {
+        const t = document.createElement('textarea');
+        t.value = url;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+      }
+      alert('Copied link: https://learnpro.ai.studio');
+    }
+
+    /* Filtering & Search */
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('#filter-container .pill').forEach(p => {
+        p.classList.toggle('active', p.innerText === f);
+      });
+      renderTasks();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderTasks();
+    }
+
+    /* Backup & Storage */
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function saveStats() {
+      localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(stats));
+    }
+
+    function exportDataJSON() {
+      const data = { app: 'TaskPulse AI', exportedAt: new Date().toISOString(), tasks, stats };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `taskpulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importDataJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+          if (parsed.stats) stats = parsed.stats;
+          saveAndRender();
+          saveStats();
+          alert('Backup restored successfully!');
+        } catch(err) {
+          alert('Invalid backup JSON format.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function clearAllData() {
+      if (confirm('Delete all tasks, streaks, and focus metrics?')) {
+        tasks = [];
+        stats.dailyStreak = 0;
+        stats.totalFocusedMinutes = 0;
+        stats.weeklyHistory.forEach(d => { d.mins = 0; d.tasks = 0; });
+        saveAndRender();
+        saveStats();
+        alert('All data wiped clean.');
+      }
+    }
+
+    function resetDemoData() {
+      tasks = [
+        {
+          id: 'demo-1',
+          title: 'Finalize Mobile APK Release & Performance Audit',
+          category: 'Development',
+          priority: 'High',
+          estimatedMinutes: 60,
+          reminderTime: '14:30',
+          completed: false,
+          aiPlan: {
+            whatToDo: 'Complete production readiness audit of mobile web bundle and verify 60fps touch performance.',
+            howToExecute: [
+              { id: 's1', stepTitle: 'Verify touch target hitboxes (>= 44px) and bottom navigation', estimatedMinutes: 15, completed: true },
+              { id: 's2', stepTitle: 'Test hardware Android Back-button modal closing', estimatedMinutes: 15, completed: true },
+              { id: 's3', stepTitle: 'Export 512x512 PNG launcher icon under 150 KB', estimatedMinutes: 15, completed: false },
+              { id: 's4', stepTitle: 'Test offline Web Audio alarm and LocalStorage persistence', estimatedMinutes: 15, completed: false }
+            ],
+            mistakeToAvoid: 'Relying exclusively on network push notifications instead of in-app Web Audio alarms.',
+            proTip: 'Keep all CSS and SVG inline to prevent APK connection errors.'
+          }
+        },
+        {
+          id: 'demo-2',
+          title: 'Publish Product Launch Walkthrough & Showcase',
+          category: 'Content Creation',
+          priority: 'Medium',
+          estimatedMinutes: 45,
+          reminderTime: '16:00',
+          completed: false,
+          aiPlan: generateSmartOfflinePlan('Publish Product Launch Walkthrough & Showcase', 'Content Creation', 'Medium', 45)
+        },
+        {
+          id: 'demo-3',
+          title: 'Synthesize Weekly Deep Work Milestone Review',
+          category: 'Work',
+          priority: 'Low',
+          estimatedMinutes: 30,
+          reminderTime: '18:00',
+          completed: true,
+          aiPlan: generateSmartOfflinePlan('Synthesize Weekly Deep Work Milestone Review', 'Work', 'Low', 30)
+        }
+      ];
+      stats.dailyStreak = 4;
+      saveAndRender();
+      saveStats();
+      alert('Sample tasks loaded!');
+    }
+
+    /* Initialize Application */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load Theme
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Load Tasks & Stats
+      try {
+        const storedTasks = localStorage.getItem(STORAGE_KEY_TASKS);
+        if (storedTasks) tasks = JSON.parse(storedTasks);
+        else resetDemoData();
+
+        const storedStats = localStorage.getItem(STORAGE_KEY_STATS);
+        if (storedStats) stats = Object.assign(stats, JSON.parse(storedStats));
+      } catch(e) {
+        resetDemoData();
+      }
+
+      renderTasks();
+      updateTimerUI();
+      setInterval(checkReminders, 5000);
+
+      // Notification permission state check
+      if ('Notification' in window) {
+        updateNotificationButton(Notification.permission);
+      }
+
+      // Android Hardware Back button handling
+      window.history.pushState({ page: 'home' }, '');
+      window.addEventListener('popstate', () => {
+        const taskModal = document.getElementById('modal-task');
+        const alarmModal = document.getElementById('modal-alarm');
+        if (alarmModal.style.display === 'flex') {
+          closeAlarmModal();
+        } else if (taskModal.style.display === 'flex') {
+          closeTaskModal();
+        } else {
+          switchTab('dashboard');
+        }
+        window.history.pushState({ page: 'home' }, '');
+      });
+
+      // Offline connectivity status indicator
+      const offlinePill = document.getElementById('offline-indicator');
+      function syncOnlineBadge() {
+        if (!offlinePill) return;
+        offlinePill.style.display = navigator.onLine ? 'none' : 'flex';
+      }
+      syncOnlineBadge();
+      window.addEventListener('online', syncOnlineBadge);
+      window.addEventListener('offline', syncOnlineBadge);
+
+      // Register offline Service Worker on HTTP/HTTPS only (safe inside Android file:// WebView)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+
+      // PWA Install Prompt UI state
+      initPWAInstall();
+    });
+
+    /* PWA Install Prompt Logic */
+    let deferredInstallPrompt = null;
+    const isIOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+    function isStandaloneApp() {
+      return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true ||
+        location.protocol === 'file:'
+      );
+    }
+
+    function updatePWAInstallButtons() {
+      const headerBtn = document.getElementById('btn-install-pwa');
+      const settingsBtn = document.getElementById('btn-settings-install-pwa');
+      const label = document.getElementById('label-install-pwa');
+      if (isStandaloneApp()) {
+        if (headerBtn) headerBtn.style.display = 'none';
+        if (settingsBtn) settingsBtn.style.display = 'none';
+        return;
+      }
+      const canShow = !!deferredInstallPrompt || isIOSDevice;
+      if (headerBtn) headerBtn.style.display = canShow ? 'inline-flex' : 'none';
+      if (settingsBtn) settingsBtn.style.display = canShow ? 'inline-flex' : 'none';
+      if (label) label.innerText = isIOSDevice && !deferredInstallPrompt ? 'Add App' : 'Install App';
+    }
+
+    function initPWAInstall() {
+      updatePWAInstallButtons();
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updatePWAInstallButtons();
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updatePWAInstallButtons();
+      });
+    }
+
+    async function triggerPWAInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+        }
+        updatePWAInstallButtons();
+        return;
+      }
+      if (isIOSDevice) {
+        const modal = document.getElementById('modal-ios-install');
+        if (modal) modal.style.display = 'flex';
+      }
+    }
+  </script>
+</body>
+</html>

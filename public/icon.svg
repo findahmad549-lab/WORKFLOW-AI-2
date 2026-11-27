@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="wf-logo-grad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="52%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#wf-logo-grad)" />
+  <rect x="9" y="9" width="110" height="110" rx="27" stroke="rgba(255,255,255,0.25)" stroke-width="3" />
+  <path d="M22 68H36L45 48L56 86L68 60L78 72L104 38" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M96 20L98.8 27.2L106 30L98.8 32.8L96 40L93.2 32.8L86 30L93.2 27.2L96 20Z" fill="#A7F3D0" />
+</svg>

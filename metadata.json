@@ -1,0 +1,8 @@
+{
+  "name": "TaskPulse AI",
+  "description": "Smart Work & Execution Tracker with live sub-step percentage gauges, Gemini AI execution checklists, Pomodoro Focus Room, and APK-safe alarms.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
